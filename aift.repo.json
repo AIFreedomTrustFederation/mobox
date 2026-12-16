@@ -64,7 +64,7 @@
       ]
     },
     "lifecycle": {
-      "install": "bash install",
+      "provision": "bash install",
       "verify": "bash -n install && sh -n .aift/commands/status.sh && python3 -B federation/scripts/validate-index.py"
     },
     "resources": {
@@ -84,7 +84,7 @@
     },
     "offline": {
       "operable": "partial",
-      "detail": "Index validation is local; installing on Android downloads release assets."
+      "detail": "Index validation is local. lifecycle.provision is the Android/Termux device installer (pkg/apt packages, storage permission, release downloads); it is not a dependency install and must not run on a build host."
     },
     "recovery": {
       "source": "Re-clone the default branch from GitHub or any federation git mirror; all source is in git.",
