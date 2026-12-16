@@ -1,6 +1,6 @@
 {
   "repo": "mobox",
-  "path": "/data/data/com.termux/files/home/AIFT/mobox",
+  "path": "${AIFT_WORKSPACE}/mobox",
   "capabilities": [
     {
       "name": "status",

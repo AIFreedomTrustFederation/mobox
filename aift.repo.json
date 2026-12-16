@@ -3,11 +3,12 @@
   "name": "mobox",
   "layer": "compatibility-runtime",
   "role": "upstream-derived Android Windows compatibility runtime",
-  "workspacePath": "/data/data/com.termux/files/home/AIFT/mobox",
+  "workspacePath": "${AIFT_WORKSPACE}/mobox",
   "federation": {
     "workspace": "AIFT",
-    "controlPlane": "/data/data/com.termux/files/home/AIFT/aift-os.sh",
-    "manifest": "/data/data/com.termux/files/home/AIFT/manifests/workspace.json"
+    "controlPlane": "${AIFT_WORKSPACE}/aift-os.sh",
+    "manifest": "${AIFT_WORKSPACE}/manifests/workspace.json",
+    "workspaceDefault": "$HOME/AIFT"
   },
   "commands": {
     "status": "git status --short",
@@ -39,5 +40,72 @@
     "controlPlane": "AIFT-OS:mobox.runtime.inspect",
     "worldClient": "c-848263:Mysterion Cortex",
     "protocol": "AIFT-Genesis:aift.world.v1"
+  },
+  "module": {
+    "id": "federation:module:aift.mobox",
+    "kind": "compatibility-runtime",
+    "revision": {
+      "binding": "exact-git-head",
+      "recordedBy": "AIFT-OS registry observed_head; acceptance receipts name the exact head they tested"
+    },
+    "provides": [
+      "federation:capability:aift.mobox.windows-compat"
+    ],
+    "requires": [],
+    "dependencies": {
+      "native": [],
+      "external": [
+        {
+          "name": "upstream MoBox",
+          "kind": "upstream",
+          "purpose": "release assets and packages",
+          "required": true
+        }
+      ]
+    },
+    "lifecycle": {
+      "install": "bash install",
+      "verify": "bash -n install && sh -n .aift/commands/status.sh && python3 -B federation/scripts/validate-index.py"
+    },
+    "resources": {
+      "runtimes": [
+        {
+          "name": "bash",
+          "version": ">=4"
+        },
+        {
+          "name": "python3",
+          "version": ">=3.11"
+        }
+      ],
+      "network": "install-only",
+      "secrets": [],
+      "permissions": []
+    },
+    "offline": {
+      "operable": "partial",
+      "detail": "Index validation is local; installing on Android downloads release assets."
+    },
+    "recovery": {
+      "source": "Re-clone the default branch from GitHub or any federation git mirror; all source is in git.",
+      "verifyAfterRestore": "lifecycle.verify"
+    },
+    "acceptance": {
+      "gates": [
+        {
+          "id": "verify",
+          "command": "lifecycle.verify",
+          "kind": "executable"
+        }
+      ],
+      "ledger": "AIFT-OS:registry/acceptance-baseline.json",
+      "classification": [
+        "verified",
+        "partial",
+        "failed",
+        "unverified"
+      ]
+    },
+    "visibility": "public"
   }
 }
